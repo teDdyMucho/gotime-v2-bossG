@@ -7,10 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "playwright test"
+    "test": "playwright test",
+    "seed": "tsx supabase/seed.ts"
   },
   "devDependencies": {
-    "@playwright/test": "^1.59.1"
+    "@playwright/test": "^1.59.1",
+    "dotenv": "^16.6.1",
+    "tsx": "^4.21.0"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",
