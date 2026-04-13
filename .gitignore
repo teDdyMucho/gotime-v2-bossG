@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment files (may contain secrets)
+.env*.local
+.env
+
+# Playwright auth state (contains session tokens — never commit)
+playwright/.auth/*.json
+
+# OS files
+.DS_Store
+Thumbs.db
