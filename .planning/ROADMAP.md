@@ -31,7 +31,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. A session active for more than one hour does not receive a 401 — middleware refreshes the session cookie on every request
   4. The `auth.user_role()` helper function exists in the database and all RLS policies use it — no subquery-per-row pattern present
   5. All four new tables (`requestor_accounts`, `drivers`, `trip_assignments`, `trip_status_updates`) exist with RLS enabled and Realtime enabled on the two that need it
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Playwright infrastructure: install framework, write test stubs, configure multi-role storageState (Wave 0)
+- [ ] 01-02-PLAN.md — Database migration: auth.user_role() helper, all tables, RLS policies, Realtime publication (Wave 1)
+- [ ] 01-03-PLAN.md — Next.js scaffold: Supabase client factories, middleware with session refresh, role-scoped route group layouts (Wave 1)
+- [ ] 01-04-PLAN.md — Test seed: provision four test users via Admin API, activate Playwright auth setup, write storageState files (Wave 2)
+- [ ] 01-05-PLAN.md — Phase acceptance gate: finalize and run full Playwright test suite, human verification checkpoint (Wave 3)
 
 ### Phase 2: Requestor Portal
 **Goal**: An external healthcare contact can submit, track, and cancel trip requests entirely through the web portal without calling the dispatcher
@@ -97,7 +104,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Auth, RLS & Routing Foundation | 0/TBD | Not started | - |
+| 1. Auth, RLS & Routing Foundation | 0/5 | Not started | - |
 | 2. Requestor Portal | 0/TBD | Not started | - |
 | 3. Dispatcher Dashboard (Non-Realtime) | 0/TBD | Not started | - |
 | 4. Realtime Layer | 0/TBD | Not started | - |
