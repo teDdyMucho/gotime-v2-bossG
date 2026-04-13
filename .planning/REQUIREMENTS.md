@@ -8,7 +8,7 @@
 ### Authentication & Authorization
 
 - [x] **AUTH-01**: System supports four Supabase Auth roles: `requestor`, `dispatcher`, `dispatch_team`, `admin`
-- [ ] **AUTH-02**: Role stored in `app_metadata.role` (JWT claim) — no DB round-trip in middleware
+- [x] **AUTH-02**: Role stored in `app_metadata.role` (JWT claim) — no DB round-trip in middleware
 - [ ] **AUTH-03**: Middleware refreshes session cookie on every request (prevents 401s mid-shift)
 - [ ] **AUTH-04**: Triple-layer routing defense: middleware redirect + server layout re-verification + RLS backstop
 - [ ] **AUTH-05**: Dispatcher and admin can provision requestor accounts via invite email (`POST /api/v1/requestor-accounts`)
@@ -19,15 +19,15 @@
 
 ### Database Schema
 
-- [ ] **DB-01**: `requestor_accounts` table created with RLS (per-person and per-facility account types supported)
-- [ ] **DB-02**: `drivers` table created with RLS (user_id, unit number, vehicle type, phone, license, status)
-- [ ] **DB-03**: `trip_assignments` table created with reassignment history (active/reassigned/completed) and RLS
-- [ ] **DB-04**: `trip_status_updates` table created — immutable, Realtime-enabled, indexed by trip/driver/recorded_at, with RLS
-- [ ] **DB-05**: `trip_requests` gets additive columns: `field_status`, `submitted_via`, `requestor_account_id`
-- [ ] **DB-06**: `users` gets additive column: `role` enum updated to include `dispatch_team`
-- [ ] **DB-07**: Supabase Realtime enabled on `trip_status_updates` and `trip_assignments` tables
-- [ ] **DB-08**: INSERT policy on `trip_status_updates` includes trip ownership check (via `trip_assignments` join — not role alone)
-- [ ] **DB-09**: `auth.user_role()` helper function reads from `app_metadata` (used in all RLS policies — no subquery per row)
+- [x] **DB-01**: `requestor_accounts` table created with RLS (per-person and per-facility account types supported)
+- [x] **DB-02**: `drivers` table created with RLS (user_id, unit number, vehicle type, phone, license, status)
+- [x] **DB-03**: `trip_assignments` table created with reassignment history (active/reassigned/completed) and RLS
+- [x] **DB-04**: `trip_status_updates` table created — immutable, Realtime-enabled, indexed by trip/driver/recorded_at, with RLS
+- [x] **DB-05**: `trip_requests` gets additive columns: `field_status`, `submitted_via`, `requestor_account_id`
+- [x] **DB-06**: `users` gets additive column: `role` enum updated to include `dispatch_team`
+- [x] **DB-07**: Supabase Realtime enabled on `trip_status_updates` and `trip_assignments` tables
+- [x] **DB-08**: INSERT policy on `trip_status_updates` includes trip ownership check (via `trip_assignments` join — not role alone)
+- [x] **DB-09**: `auth.user_role()` helper function reads from `app_metadata` (used in all RLS policies — no subquery per row)
 
 ### Requestor Portal
 
@@ -126,7 +126,7 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | AUTH-01 | Phase 1 | Complete |
-| AUTH-02 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Complete |
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Pending |
 | AUTH-05 | Phase 2 | Pending |
@@ -134,15 +134,15 @@
 | AUTH-07 | Phase 6 | Pending |
 | AUTH-08 | Phase 6 | Pending |
 | AUTH-09 | Phase 1 | Complete |
-| DB-01 | Phase 1 | Pending |
-| DB-02 | Phase 1 | Pending |
-| DB-03 | Phase 1 | Pending |
-| DB-04 | Phase 1 | Pending |
-| DB-05 | Phase 1 | Pending |
-| DB-06 | Phase 1 | Pending |
-| DB-07 | Phase 1 | Pending |
-| DB-08 | Phase 1 | Pending |
-| DB-09 | Phase 1 | Pending |
+| DB-01 | Phase 1 | Complete |
+| DB-02 | Phase 1 | Complete |
+| DB-03 | Phase 1 | Complete |
+| DB-04 | Phase 1 | Complete |
+| DB-05 | Phase 1 | Complete |
+| DB-06 | Phase 1 | Complete |
+| DB-07 | Phase 1 | Complete |
+| DB-08 | Phase 1 | Complete |
+| DB-09 | Phase 1 | Complete |
 | PORTAL-01 | Phase 2 | Pending |
 | PORTAL-02 | Phase 2 | Pending |
 | PORTAL-03 | Phase 2 | Pending |
