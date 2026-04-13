@@ -1,27 +1,67 @@
-# State: Go Time Transportation
+# Project State
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-04-13)
 
 **Core value:** Field crews and dispatchers stay synchronized in real time without phone calls — drivers see their assignments, dispatchers see live field status, and requestors can self-serve trip submissions and cancellations.
-**Current focus:** Defining requirements for Milestone v1.0
+**Current focus:** Phase 1 — Auth, RLS & Routing Foundation
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-04-13 — Milestone v1.0 started
+Phase: 1 of 6 (Auth, RLS & Routing Foundation)
+Plan: 0 of TBD in current phase
+Status: Ready to plan
+Last activity: 2026-04-13 — Roadmap created; v1.0 milestone initialized
+
+Progress: [░░░░░░░░░░] 0%
+
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: -
+- Total execution time: 0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
+
+**Recent Trend:**
+- Last 5 plans: -
+- Trend: -
+
+*Updated after each plan completion*
 
 ## Accumulated Context
 
-(No prior milestone context)
+### Decisions
 
-## Decisions
+Decisions are logged in PROJECT.md Key Decisions table.
+Recent decisions affecting current work:
 
-(None yet — log decisions here as they are made)
+- [Pre-Phase 1]: Build from scratch — v1.1 PRD was planning only, no existing code
+- [Pre-Phase 1]: Single Next.js app with Route Groups (not three separate deployments) — solo developer constraint
+- [Pre-Phase 1]: Role in app_metadata.role (JWT claim) — use auth.user_role() helper in all RLS policies; no subquery per row
+- [Pre-Phase 1]: Tailwind CSS pinned to v3 (not v4) — shadcn/ui incompatibility confirmed by research
+- [Pre-Phase 1]: MFA deferred to Phase 6 — adding mid-development disrupts all testing flows
 
-## Blockers
+### Pending Todos
 
-(None)
+None yet.
+
+### Blockers/Concerns
+
+- [Phase 2]: Confirm per-facility account visibility scope before writing RLS policy — do all nurses sharing a facility account see all trips, or only their own?
+- [Phase 4]: Check Supabase pg_net (Database Webhooks) GA status before designing n8n integration in Phase 4
+- [Phase 5]: iOS Safari PWA WebSocket reconnect requires real-device testing — cannot be validated in emulator
+- [Phase 5]: Verify @ducanh2912/next-pwa maintenance status before use (run: npm info @ducanh2912/next-pwa)
+- [Phase 6]: Confirm Twilio-compatible SMS provider is configured in Supabase for dispatch_team SMS OTP
+
+## Session Continuity
+
+Last session: 2026-04-13
+Stopped at: Roadmap created, STATE.md initialized — ready to begin Phase 1 planning
+Resume file: None
