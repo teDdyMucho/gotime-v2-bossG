@@ -127,5 +127,17 @@ This document evolves at phase transitions and milestone boundaries.
 3. Audit Out of Scope — reasons still valid?
 4. Update Context with current state
 
+## Current Milestone: v1.0 Three-Dashboard Launch
+
+**Goal:** Build the complete three-dashboard system from scratch — Requestor Portal, enhanced Dispatcher Dashboard, and Dispatch Team Mobile PWA — with Supabase Auth/RLS, real-time field status, and n8n notifications.
+
+**Target features:**
+- Auth & RLS foundation (4 roles, all tables, middleware, role-switching tests)
+- Requestor Portal (login, trip submission, My Trips, self-service cancel, account provisioning)
+- Dispatcher Dashboard (trip queue, Approve & Assign, driver CRUD, reassignment, assigned trips view)
+- Realtime Layer (live field status, activity feed, issue alerts via Supabase Realtime)
+- Dispatch Team Mobile PWA (today's trips, status flow, navigation deep-links, issue reporting, shift declaration)
+- Auth Hardening (TOTP MFA for dispatcher/admin, AAL2 enforcement, final Playwright sign-off)
+
 ---
-*Last updated: 2026-04-13 after initialization*
+*Last updated: 2026-04-13 after milestone v1.0 started*
