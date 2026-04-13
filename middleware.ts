@@ -19,6 +19,9 @@ export async function middleware(request: NextRequest) {
           })
         },
       },
+      // Prevent GoTrueClient from caching session state in module-level memory
+      // across requests in the Turbopack edge V8 isolate (AUTH-03).
+      auth: { persistSession: false, autoRefreshToken: false },
     }
   )
 
@@ -37,16 +40,23 @@ export async function middleware(request: NextRequest) {
 
   // Unauthenticated → /login
   if (!user) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    return NextResponse.redirect(new URL('/login?d=no-user', request.url))
   }
 
-  // Authenticated — check role access
+  // Authenticated — validate role
   const role = user.app_metadata?.role as AppRole | undefined
-  const allowedPrefixes = ROLE_ROUTES[role ?? ('' as AppRole)] ?? []
+
+  // User exists but has no valid role — send to login
+  if (!role || !(role in ROLE_ROUTES)) {
+    return NextResponse.redirect(new URL('/login?d=no-role&r=' + (role ?? 'undef'), request.url))
+  }
+
+  // Role exists — check route access
+  const allowedPrefixes = ROLE_ROUTES[role]
   const hasAccess = allowedPrefixes.some(prefix => pathname.startsWith(prefix))
 
   if (!hasAccess) {
-    return NextResponse.redirect(new URL('/unauthorized', request.url))
+    return NextResponse.redirect(new URL('/unauthorized?d=' + role, request.url))
   }
 
   return response

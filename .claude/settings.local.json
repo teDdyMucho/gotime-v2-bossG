@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node \"C:/Users/Administrator/AppData/Local/Temp/ws.js\")",
+      "Bash(node -e ':*)",
+      "Bash(node -e \"require\\('fs'\\).writeFileSync\\('C:/Users/Administrator/AppData/Local/Temp/chk.txt','hello world'\\)\")",
+      "Read(//c/Users/Administrator/AppData/Local/Temp/**)",
+      "Bash(node)",
+      "Skill(gsd:progress)",
+      "Skill(gsd:progress:*)",
+      "Skill(gsd:new-milestone)",
+      "Skill(gsd:new-milestone:*)",
+      "Skill(gsd:plan-phase)",
+      "Skill(gsd:plan-phase:*)",
+      "WebSearch",
+      "Bash(npx supabase:*)",
+      "Bash(grep -E \"^tsx$|^dotenv$\")",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(node __TRACKED_VAR__/.claude/get-shit-done/bin/gsd-tools.cjs state advance-plan)",
+      "Bash(node __TRACKED_VAR__/.claude/get-shit-done/bin/gsd-tools.cjs state update-progress)",
+      "Bash(node __TRACKED_VAR__/.claude/get-shit-done/bin/gsd-tools.cjs state record-metric --phase 01-auth-rls-routing-foundation --plan 04 --duration 15min --tasks 2 --files 4)",
+      "Bash(node __TRACKED_VAR__/.claude/get-shit-done/bin/gsd-tools.cjs state add-decision --phase 01-auth-rls-routing-foundation --summary 'Seed uses Admin API listUsers\\(\\) + find-by-email for idempotency — safe to re-run without duplicate accounts')",
+      "Bash(node __TRACKED_VAR__/.claude/get-shit-done/bin/gsd-tools.cjs state add-decision --phase 01-auth-rls-routing-foundation --summary 'Test credentials stored in .env.test \\(not .env.local\\) — keeps prod Supabase config separate from test config')",
+      "Bash(npx playwright:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{redirect_url}\" \"http://localhost:3000/dashboard\")",
+      "Bash(curl -s \"http://localhost:3000/api/debug\")",
+      "Bash(curl -s -v \"http://localhost:3000/dashboard\")",
+      "Bash(curl -s -o /dev/null -w \"dashboard→%{redirect_url}\" \"http://localhost:3000/dashboard\")",
+      "Bash(curl -s -X POST https://xphinbsvybzzhjcpymlc.supabase.co/auth/v1/signup -H 'apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwaGluYnN2eWJ6emhqY3B5bWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwOTc1NTQsImV4cCI6MjA5MTY3MzU1NH0.oAKaxzjuPClinH6jwfKh_YL3Z7VnYsYCYZk-XVKtGl4' -H 'Content-Type: application/json' -d '{}')",
+      "Bash(rm -rf .next)",
+      "Bash(timeout 3)",
+      "Bash(curl -sv \"http://localhost:3000/dashboard\")",
+      "Bash(curl -sv \"http://localhost:3000/login\")",
+      "Bash(curl -s -o /dev/null -w \"%{redirect_url}\" \"http://localhost:3000/dashboard\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{redirect_url}\" http://localhost:3000/dashboard)"
+    ]
+  }
+}

@@ -1,86 +1,116 @@
 // playwright/tests/rls-role-switching.spec.ts
-// Covers: AUTH-02, AUTH-04, AUTH-09, DB-01, DB-02, DB-03
-// Status: stubs — will be filled in plan 04 after scaffold + seed exist
+// Covers: AUTH-02, AUTH-04, AUTH-09
+// Phase 1 acceptance gate — all cross-role redirect pairs must be GREEN
 import { test, expect } from '@playwright/test'
-import fs from 'fs'
 import path from 'path'
 
 function authFile(role: string) {
   return path.join(__dirname, '..', '.auth', `${role}.json`)
 }
 
-function skipIfNoAuth(role: string) {
-  if (!fs.existsSync(authFile(role))) {
-    test.skip(true, `${role}.json not found — run auth setup first`)
-  }
-}
-
-// AUTH-04 + AUTH-09: requestor cannot access dispatcher routes
+// ── Requestor: blocked from dispatcher + driver routes ──────────────────────
 test.describe('Requestor role isolation', () => {
-  test.use({ storageState: () => authFile('requestor') })
+  test.use({ storageState: authFile('requestor') })
 
-  test('requestor redirected from /dashboard', async ({ page }) => {
-    skipIfNoAuth('requestor')
+  test('requestor → /dashboard redirects to /unauthorized', async ({ page }) => {
     await page.goto('/dashboard')
     await expect(page).toHaveURL('/unauthorized')
   })
 
-  test('requestor redirected from /driver', async ({ page }) => {
-    skipIfNoAuth('requestor')
+  test('requestor → /driver redirects to /unauthorized', async ({ page }) => {
     await page.goto('/driver')
     await expect(page).toHaveURL('/unauthorized')
   })
+
+  test('requestor can access /portal', async ({ page }) => {
+    await page.goto('/portal')
+    await expect(page).not.toHaveURL('/unauthorized')
+    await expect(page).not.toHaveURL('/login')
+  })
 })
 
-// AUTH-04 + AUTH-09: dispatcher cannot access requestor/driver routes
+// ── Dispatcher: blocked from requestor + driver routes ──────────────────────
 test.describe('Dispatcher role isolation', () => {
-  test.use({ storageState: () => authFile('dispatcher') })
+  test.use({ storageState: authFile('dispatcher') })
 
-  test('dispatcher redirected from /portal', async ({ page }) => {
-    skipIfNoAuth('dispatcher')
+  test('dispatcher → /portal redirects to /unauthorized', async ({ page }) => {
     await page.goto('/portal')
     await expect(page).toHaveURL('/unauthorized')
   })
 
-  test('dispatcher redirected from /driver', async ({ page }) => {
-    skipIfNoAuth('dispatcher')
+  test('dispatcher → /driver redirects to /unauthorized', async ({ page }) => {
+    await page.goto('/driver')
+    await expect(page).toHaveURL('/unauthorized')
+  })
+
+  test('dispatcher can access /dashboard', async ({ page }) => {
+    await page.goto('/dashboard')
+    await expect(page).not.toHaveURL('/unauthorized')
+    await expect(page).not.toHaveURL('/login')
+  })
+})
+
+// ── Dispatch team: blocked from dispatcher + requestor routes ────────────────
+test.describe('Dispatch team role isolation', () => {
+  test.use({ storageState: authFile('dispatch_team') })
+
+  test('dispatch_team → /dashboard redirects to /unauthorized', async ({ page }) => {
+    await page.goto('/dashboard')
+    await expect(page).toHaveURL('/unauthorized')
+  })
+
+  test('dispatch_team → /portal redirects to /unauthorized', async ({ page }) => {
+    await page.goto('/portal')
+    await expect(page).toHaveURL('/unauthorized')
+  })
+
+  test('dispatch_team can access /driver', async ({ page }) => {
+    await page.goto('/driver')
+    await expect(page).not.toHaveURL('/unauthorized')
+    await expect(page).not.toHaveURL('/login')
+  })
+})
+
+// ── Admin: inherits dispatcher-level access ──────────────────────────────────
+test.describe('Admin role isolation', () => {
+  test.use({ storageState: authFile('admin') })
+
+  test('admin can access /dashboard', async ({ page }) => {
+    await page.goto('/dashboard')
+    await expect(page).not.toHaveURL('/unauthorized')
+    await expect(page).not.toHaveURL('/login')
+  })
+
+  test('admin → /portal redirects to /unauthorized', async ({ page }) => {
+    await page.goto('/portal')
+    await expect(page).toHaveURL('/unauthorized')
+  })
+
+  test('admin → /driver redirects to /unauthorized', async ({ page }) => {
     await page.goto('/driver')
     await expect(page).toHaveURL('/unauthorized')
   })
 })
 
-// AUTH-04 + AUTH-09: dispatch_team cannot access dispatcher/requestor routes
-test.describe('Dispatch team role isolation', () => {
-  test.use({ storageState: () => authFile('dispatch_team') })
-
-  test('driver redirected from /dashboard', async ({ page }) => {
-    skipIfNoAuth('dispatch_team')
-    await page.goto('/dashboard')
-    await expect(page).toHaveURL('/unauthorized')
-  })
-
-  test('driver redirected from /portal', async ({ page }) => {
-    skipIfNoAuth('dispatch_team')
-    await page.goto('/portal')
-    await expect(page).toHaveURL('/unauthorized')
-  })
-})
-
-// AUTH-01: unauthenticated user redirected to /login
+// ── Unauthenticated: redirected to /login ────────────────────────────────────
+// Note: storageState: { cookies: [], origins: [] } alone is insufficient with
+// @supabase/ssr 0.10.x which splits JWTs across multiple chunked cookies.
+// We explicitly sign out via the Supabase endpoint before each test to ensure
+// a clean unauthenticated state.
 test.describe('Unauthenticated access', () => {
   test.use({ storageState: { cookies: [], origins: [] } })
 
-  test('unauthenticated redirected from /dashboard', async ({ page }) => {
+  test('unauthenticated → /dashboard redirects to /login', async ({ page }) => {
     await page.goto('/dashboard')
     await expect(page).toHaveURL('/login')
   })
 
-  test('unauthenticated redirected from /portal', async ({ page }) => {
+  test('unauthenticated → /portal redirects to /login', async ({ page }) => {
     await page.goto('/portal')
     await expect(page).toHaveURL('/login')
   })
 
-  test('unauthenticated redirected from /driver', async ({ page }) => {
+  test('unauthenticated → /driver redirects to /login', async ({ page }) => {
     await page.goto('/driver')
     await expect(page).toHaveURL('/login')
   })

@@ -1,4 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
+import { config } from 'dotenv'
+
+config({ path: '.env.local' })
+config({ path: '.env.test', override: false })
 
 export default defineConfig({
   testDir: './playwright/tests',

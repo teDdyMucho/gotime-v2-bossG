@@ -12,7 +12,7 @@ This roadmap builds the complete three-dashboard dispatch system from scratch in
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Auth, RLS & Routing Foundation** - DB schema, RLS policies, Next.js scaffold with middleware, role-based routing, and role-switching Playwright test suite
+- [x] **Phase 1: Auth, RLS & Routing Foundation** - DB schema, RLS policies, Next.js scaffold with middleware, role-based routing, and role-switching Playwright test suite
 - [ ] **Phase 2: Requestor Portal** - Login, My Trips, trip submission, duplicate warning, cancel flow, account provisioning, and n8n portal notifications
 - [ ] **Phase 3: Dispatcher Dashboard (Non-Realtime)** - Trip queue, Approve & Assign, driver dropdown, approve-without-assigning, reassignment with history, driver CRUD, assignment history view
 - [ ] **Phase 4: Realtime Layer** - Supabase Realtime on assigned trips view, activity feed, issue alerts, driver notes, and reassignment broadcasts
@@ -34,11 +34,11 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 5 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Playwright infrastructure: install framework, write test stubs, configure multi-role storageState (Wave 0)
-- [ ] 01-02-PLAN.md — Database migration: auth.user_role() helper, all tables, RLS policies, Realtime publication (Wave 1)
-- [ ] 01-03-PLAN.md — Next.js scaffold: Supabase client factories, middleware with session refresh, role-scoped route group layouts (Wave 1)
-- [ ] 01-04-PLAN.md — Test seed: provision four test users via Admin API, activate Playwright auth setup, write storageState files (Wave 2)
-- [ ] 01-05-PLAN.md — Phase acceptance gate: finalize and run full Playwright test suite, human verification checkpoint (Wave 3)
+- [x] 01-01-PLAN.md — Playwright infrastructure: install framework, write test stubs, configure multi-role storageState (Wave 0)
+- [x] 01-02-PLAN.md — Database migration: auth.user_role() helper, all tables, RLS policies, Realtime publication (Wave 1)
+- [x] 01-03-PLAN.md — Next.js scaffold: Supabase client factories, middleware with session refresh, role-scoped route group layouts (Wave 1)
+- [x] 01-04-PLAN.md — Test seed: provision four test users via Admin API, activate Playwright auth setup, write storageState files (Wave 2)
+- [x] 01-05-PLAN.md — Phase acceptance gate: finalize and run full Playwright test suite, human verification checkpoint (Wave 3)
 
 ### Phase 2: Requestor Portal
 **Goal**: An external healthcare contact can submit, track, and cancel trip requests entirely through the web portal without calling the dispatcher
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Auth, RLS & Routing Foundation | 4/5 | In Progress|  |
+| 1. Auth, RLS & Routing Foundation | 5/5 | Complete | 2026-04-14 |
 | 2. Requestor Portal | 0/TBD | Not started | - |
 | 3. Dispatcher Dashboard (Non-Realtime) | 0/TBD | Not started | - |
 | 4. Realtime Layer | 0/TBD | Not started | - |

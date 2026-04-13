@@ -6,7 +6,11 @@ export default async function DispatcherLayout({ children }: { children: React.R
   const { data: { user } } = await supabase.auth.getUser()
   const role = user?.app_metadata?.role
 
-  if (!user || !['dispatcher', 'admin'].includes(role)) {
+  if (!user) {
+    redirect('/login')
+  }
+
+  if (!['dispatcher', 'admin'].includes(role)) {
     redirect('/unauthorized')
   }
 

@@ -6,7 +6,11 @@ export default async function PortalLayout({ children }: { children: React.React
   const { data: { user } } = await supabase.auth.getUser()
   const role = user?.app_metadata?.role
 
-  if (!user || role !== 'requestor') {
+  if (!user) {
+    redirect('/login')
+  }
+
+  if (role !== 'requestor') {
     redirect('/unauthorized')
   }
 

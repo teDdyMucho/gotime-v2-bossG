@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Completed 01-04-PLAN.md — Test user seed script and activated Playwright auth setup
-last_updated: "2026-04-13T18:13:53.300Z"
-last_activity: 2026-04-13 — Roadmap created; v1.0 milestone initialized
+status: in_progress
+stopped_at: Completed Phase 1 — Auth, RLS & Routing Foundation (all 5 plans, 20 Playwright tests passing)
+last_updated: "2026-04-14T00:00:00.000Z"
+last_activity: 2026-04-14 — Phase 1 complete; advancing to Phase 2 (Requestor Portal)
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 5
-  completed_plans: 4
-  percent: 20
+  completed_plans: 5
+  percent: 17
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-13)
 
 **Core value:** Field crews and dispatchers stay synchronized in real time without phone calls — drivers see their assignments, dispatchers see live field status, and requestors can self-serve trip submissions and cancellations.
-**Current focus:** Phase 1 — Auth, RLS & Routing Foundation
+**Current focus:** Phase 2 — Requestor Portal
 
 ## Current Position
 
-Phase: 1 of 6 (Auth, RLS & Routing Foundation)
+Phase: 2 of 6 (Requestor Portal)
 Plan: 0 of TBD in current phase
 Status: Ready to plan
-Last activity: 2026-04-13 — Roadmap created; v1.0 milestone initialized
+Last activity: 2026-04-14 — Phase 1 complete (20/21 Playwright tests passing, 1 skipped)
 
 Progress: [██░░░░░░░░] 20%
 

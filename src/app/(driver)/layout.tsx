@@ -6,7 +6,11 @@ export default async function DriverLayout({ children }: { children: React.React
   const { data: { user } } = await supabase.auth.getUser()
   const role = user?.app_metadata?.role
 
-  if (!user || role !== 'dispatch_team') {
+  if (!user) {
+    redirect('/login')
+  }
+
+  if (role !== 'dispatch_team') {
     redirect('/unauthorized')
   }
 
