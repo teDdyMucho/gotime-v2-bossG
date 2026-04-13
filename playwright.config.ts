@@ -13,6 +13,7 @@ export default defineConfig({
   projects: [
     {
       name: 'setup',
+      testDir: './playwright',
       testMatch: /.*\.setup\.ts/,
     },
     {
