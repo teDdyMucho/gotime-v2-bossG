@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Auth, RLS & Routing Foundation | 0/5 | Not started | - |
+| 1. Auth, RLS & Routing Foundation | 1/5 | In Progress|  |
 | 2. Requestor Portal | 0/TBD | Not started | - |
 | 3. Dispatcher Dashboard (Non-Realtime) | 0/TBD | Not started | - |
 | 4. Realtime Layer | 0/TBD | Not started | - |

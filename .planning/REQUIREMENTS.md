@@ -7,7 +7,7 @@
 
 ### Authentication & Authorization
 
-- [ ] **AUTH-01**: System supports four Supabase Auth roles: `requestor`, `dispatcher`, `dispatch_team`, `admin`
+- [x] **AUTH-01**: System supports four Supabase Auth roles: `requestor`, `dispatcher`, `dispatch_team`, `admin`
 - [ ] **AUTH-02**: Role stored in `app_metadata.role` (JWT claim) — no DB round-trip in middleware
 - [ ] **AUTH-03**: Middleware refreshes session cookie on every request (prevents 401s mid-shift)
 - [ ] **AUTH-04**: Triple-layer routing defense: middleware redirect + server layout re-verification + RLS backstop
@@ -15,7 +15,7 @@
 - [ ] **AUTH-06**: Requestor first-login sets password via Supabase invite email (no self-registration)
 - [ ] **AUTH-07**: Dispatcher and admin require TOTP MFA (AAL2 enforced server-side, not client-side only)
 - [ ] **AUTH-08**: Dispatch team SMS OTP MFA available (optional); requestor magic link on first login
-- [ ] **AUTH-09**: Role-switching Playwright test suite passes: each role cannot access another role's data
+- [x] **AUTH-09**: Role-switching Playwright test suite passes: each role cannot access another role's data
 
 ### Database Schema
 
@@ -125,7 +125,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
 | AUTH-02 | Phase 1 | Pending |
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Pending |
@@ -133,7 +133,7 @@
 | AUTH-06 | Phase 2 | Pending |
 | AUTH-07 | Phase 6 | Pending |
 | AUTH-08 | Phase 6 | Pending |
-| AUTH-09 | Phase 1 | Pending |
+| AUTH-09 | Phase 1 | Complete |
 | DB-01 | Phase 1 | Pending |
 | DB-02 | Phase 1 | Pending |
 | DB-03 | Phase 1 | Pending |
