@@ -9,8 +9,8 @@
 
 - [x] **AUTH-01**: System supports four Supabase Auth roles: `requestor`, `dispatcher`, `dispatch_team`, `admin`
 - [x] **AUTH-02**: Role stored in `app_metadata.role` (JWT claim) — no DB round-trip in middleware
-- [ ] **AUTH-03**: Middleware refreshes session cookie on every request (prevents 401s mid-shift)
-- [ ] **AUTH-04**: Triple-layer routing defense: middleware redirect + server layout re-verification + RLS backstop
+- [x] **AUTH-03**: Middleware refreshes session cookie on every request (prevents 401s mid-shift)
+- [x] **AUTH-04**: Triple-layer routing defense: middleware redirect + server layout re-verification + RLS backstop
 - [ ] **AUTH-05**: Dispatcher and admin can provision requestor accounts via invite email (`POST /api/v1/requestor-accounts`)
 - [ ] **AUTH-06**: Requestor first-login sets password via Supabase invite email (no self-registration)
 - [ ] **AUTH-07**: Dispatcher and admin require TOTP MFA (AAL2 enforced server-side, not client-side only)
@@ -127,8 +127,8 @@
 |-------------|-------|--------|
 | AUTH-01 | Phase 1 | Complete |
 | AUTH-02 | Phase 1 | Complete |
-| AUTH-03 | Phase 1 | Pending |
-| AUTH-04 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Complete |
+| AUTH-04 | Phase 1 | Complete |
 | AUTH-05 | Phase 2 | Pending |
 | AUTH-06 | Phase 2 | Pending |
 | AUTH-07 | Phase 6 | Pending |

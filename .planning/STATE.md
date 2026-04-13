@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-02-PLAN.md — initial schema migration written, TypeScript types generated
-last_updated: "2026-04-13T17:34:26.016Z"
+stopped_at: Completed 01-03-PLAN.md — Supabase SSR client factories, role constants, middleware, and server-side role-verification layouts
+last_updated: "2026-04-13T18:08:57.551Z"
 last_activity: 2026-04-13 — Roadmap created; v1.0 milestone initialized
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 5
-  completed_plans: 2
+  completed_plans: 3
   percent: 20
 ---
 
@@ -52,6 +52,7 @@ Progress: [██░░░░░░░░] 20%
 *Updated after each plan completion*
 | Phase 01-auth-rls-routing-foundation P01 | 3 | 2 tasks | 9 files |
 | Phase 01-auth-rls-routing-foundation P02 | 4min | 2 tasks | 3 files |
+| Phase 01-auth-rls-routing-foundation P03 | 45min | 2 tasks | 14 files |
 
 ## Accumulated Context
 
@@ -70,6 +71,9 @@ Recent decisions affecting current work:
 - [Phase 01-auth-rls-routing-foundation]: auth.user_role() as first SQL object in migration — all RLS policies depend on it; policies defined after tables
 - [Phase 01-auth-rls-routing-foundation]: dispatch_team RLS joins through drivers table (user_id = auth.uid()) not direct auth.uid() — driver_id FK references drivers.id not auth.users.id
 - [Phase 01-auth-rls-routing-foundation]: trip_status_updates INSERT policy requires EXISTS check against trip_assignments with status='active' — role-only check would allow cross-driver data corruption (DB-08)
+- [Phase 01-auth-rls-routing-foundation]: Middleware uses @supabase/ssr createServerClient directly (not server.ts factory) — middleware uses NextRequest cookies, incompatible with next/headers
+- [Phase 01-auth-rls-routing-foundation]: Route groups use path segments (/portal, /dashboard, /driver) to avoid Next.js parallel page routing conflicts
+- [Phase 01-auth-rls-routing-foundation]: getUser() mandatory in middleware and server layouts — getSession() explicitly banned; cannot detect revoked tokens
 
 ### Pending Todos
 
@@ -85,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-13T17:34:26.013Z
-Stopped at: Completed 01-02-PLAN.md — initial schema migration written, TypeScript types generated
+Last session: 2026-04-13T18:08:57.538Z
+Stopped at: Completed 01-03-PLAN.md — Supabase SSR client factories, role constants, middleware, and server-side role-verification layouts
 Resume file: None
