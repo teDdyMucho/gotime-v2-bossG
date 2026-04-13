@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-03-PLAN.md — Supabase SSR client factories, role constants, middleware, and server-side role-verification layouts
-last_updated: "2026-04-13T18:08:57.551Z"
+stopped_at: Completed 01-04-PLAN.md — Test user seed script and activated Playwright auth setup
+last_updated: "2026-04-13T18:13:53.300Z"
 last_activity: 2026-04-13 — Roadmap created; v1.0 milestone initialized
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 5
-  completed_plans: 3
+  completed_plans: 4
   percent: 20
 ---
 
@@ -53,6 +53,7 @@ Progress: [██░░░░░░░░] 20%
 | Phase 01-auth-rls-routing-foundation P01 | 3 | 2 tasks | 9 files |
 | Phase 01-auth-rls-routing-foundation P02 | 4min | 2 tasks | 3 files |
 | Phase 01-auth-rls-routing-foundation P03 | 45min | 2 tasks | 14 files |
+| Phase 01-auth-rls-routing-foundation P04 | 15min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -74,6 +75,8 @@ Recent decisions affecting current work:
 - [Phase 01-auth-rls-routing-foundation]: Middleware uses @supabase/ssr createServerClient directly (not server.ts factory) — middleware uses NextRequest cookies, incompatible with next/headers
 - [Phase 01-auth-rls-routing-foundation]: Route groups use path segments (/portal, /dashboard, /driver) to avoid Next.js parallel page routing conflicts
 - [Phase 01-auth-rls-routing-foundation]: getUser() mandatory in middleware and server layouts — getSession() explicitly banned; cannot detect revoked tokens
+- [Phase 01-auth-rls-routing-foundation]: Seed uses Admin API listUsers() + find-by-email for idempotency — safe to re-run without duplicate accounts
+- [Phase 01-auth-rls-routing-foundation]: Test credentials stored in .env.test (not .env.local) — keeps prod Supabase config separate from test config
 
 ### Pending Todos
 
@@ -89,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-13T18:08:57.538Z
-Stopped at: Completed 01-03-PLAN.md — Supabase SSR client factories, role constants, middleware, and server-side role-verification layouts
+Last session: 2026-04-13T18:13:53.298Z
+Stopped at: Completed 01-04-PLAN.md — Test user seed script and activated Playwright auth setup
 Resume file: None
